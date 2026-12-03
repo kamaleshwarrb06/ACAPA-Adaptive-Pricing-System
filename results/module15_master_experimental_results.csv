@@ -1,0 +1,59 @@
+section,experiment,metric,value,unit,sample_size,status,note
+ML Models,Demand prediction,MAE,2.3862,demand units,,PASS,Synthetic historical training dataset.
+ML Models,Demand prediction,RMSE,2.8737,demand units,,PASS,Synthetic historical training dataset.
+ML Models,Demand prediction,R2,0.9708,,,PASS,Supporting prediction model; not ACAPA's core novelty.
+ML Models,Stockout prediction,ROC-AUC,0.9789,,,PASS,Threshold used = 0.40.
+ML Models,Stockout prediction,F1 at threshold 0.40,0.3717,,,PASS,Imbalanced stockout target.
+ML Models,Delivery prediction,MAE,2.1669,minutes,,PASS,Supporting prediction model.
+ML Models,Delivery prediction,RMSE,2.554,minutes,,PASS,Supporting prediction model.
+ML Models,Delivery prediction,R2,0.877,,,PASS,Supporting prediction model.
+Decision Performance,Paired ML-only inference,Mean latency,3.5195,ms,25000,PASS,Paired same-process benchmark.
+Decision Performance,Paired ACAPA decision,Mean latency,3.5735,ms,25000,PASS,Includes ACAPA decision layer.
+Decision Performance,ACAPA incremental overhead,Additional mean latency,0.054,ms,25000,PASS,ACAPA vs ML-only paired benchmark.
+Decision Performance,ACAPA incremental overhead,Relative overhead,1.53,%,25000,PASS,Zero failures across paired executions.
+Database Performance,Single-client PostgreSQL,Peak throughput,5776.0,transactions/sec,,PASS,Commit-per-insert benchmark.
+Database Performance,Concurrent PostgreSQL,Peak throughput,22187.9,transactions/sec,,PASS,Peak at 16 workers; zero failures.
+Database Performance,ML prediction throughput,Peak throughput,429.89,3-model prediction sets/sec,,PASS,Demand + stockout + delivery inference.
+Database Performance,Persistent asynchronous ledger,Peak writes,2599.26,writes/sec,,PASS,Persistent PostgreSQL connection per worker.
+Database Performance,Persistent asynchronous ledger,Improvement,148.14,x,,PASS,Compared with earlier async writer implementation.
+Database Performance,High-load consistency,Attempted writes,100000.0,writes,100000,PASS,No missing rows or duplicates.
+Database Performance,Maximum-load validation,Peak throughput,8885.54,writes/sec,700000,PASS,"Zero failures, missing rows or duplicates."
+Database Performance,Maximum-load validation,Sustained 100k throughput,6527.57,writes/sec,100000,PASS,Observed at concurrency level 8.
+Transactional Consistency,Atomic multi-table transaction,Mixed reads,0.0,%,,PASS,Controlled one-reader/one-writer experiment.
+Transactional Consistency,Deliberately non-atomic updates,Mixed reads,60.0,%,,PASS,Controlled comparison.
+Ablation,Remove conflict component,Outcome change,66.67,%,12,PASS,Controlled scenario ablation.
+Ablation,Remove temporal decay,Outcome change,25.0,%,12,PASS,Controlled scenario ablation.
+Ablation,Remove decisiveness,Outcome change,16.67,%,12,PASS,Controlled scenario ablation.
+Ablation,Remove conflict gate,Outcome change,25.0,%,12,PASS,Controlled scenario ablation.
+Dual-Angle Engine,Pure vector computation,Mean computation latency,0.015005,ms,25000,PASS,Pure dual-angle computation only.
+Dual-Angle Engine,Pure vector computation,P95 latency,0.024,ms,25000,PASS,Pure computation benchmark.
+Dual-Angle Engine,Pure vector computation,P99 latency,0.037303,ms,25000,PASS,Pure computation benchmark.
+Dual-Angle Engine,Pure vector computation,Throughput,65813.24,decisions/sec,25000,PASS,Do not directly compare with full ML inference throughput.
+Live Transaction Pipeline,PostgreSQL event-to-notification,Mean latency,1.859,ms,50,PASS,Event timestamp to observed notification.
+Live Transaction Pipeline,Notification-to-processing,Mean latency,116.808,ms,50,PASS,Processing after notification.
+Live Transaction Pipeline,Event-to-decision,Mean latency,118.686,ms,50,PASS,Live PostgreSQL transaction benchmark.
+Live Transaction Pipeline,Event-to-decision,Median latency,75.401,ms,50,PASS,
+Live Transaction Pipeline,Event-to-decision,P95 latency,199.803,ms,50,PASS,
+Live Transaction Pipeline,Event-to-decision,P99 latency,300.535,ms,50,PASS,
+Live Transaction Pipeline,Concurrent stream isolation,Cross-product contamination,0.0,events,30,PASS,"Three products, 30 unique notifications."
+Live Transaction Pipeline,Concurrent stream isolation,Committed update throughput,227.22,updates/sec,30,PASS,"Writer, notification and stream isolation passed."
+Real Data - M5,State-direction validation,Usable observations,18293.0,observations,18293,PASS,Real Walmart price/sales observations.
+Real Data - M5,State-direction validation,Strong state conflict,63.510632,%,18293,PASS,Dataset-specific directional result.
+Real Data - M5,State-direction validation,Mean state angle,114.4706,degrees,18293,PASS,
+Real Data - M5,Real price-control response,Aligned response,76.923077,%,39,PASS,Observational; not a causal elasticity estimate.
+Real Data - Online Retail II,Transaction-vector validation,Usable transactional windows,10809.0,windows,10809,PASS,Corrected deduplicated dataset.
+Real Data - Online Retail II,Mixed transaction streams,Mixed windows,430.0,windows,430,PASS,Contains both sales and returns/cancellations.
+Real Data - Online Retail II,Mixed transaction streams,Conflict rate,80.97561,%,430,PASS,Mixed-stream directional conflict rate.
+Real Data - Online Retail II,Non-mixed transaction streams,Conflict rate,72.160785,%,,PASS,Comparison group.
+Real Data - Online Retail II,Live real-transaction replay,Source events,6.0,events,6,PASS,Four sales and two returns/cancellations.
+Real Data - Online Retail II,Live real-transaction replay,Committed ACAPA transitions,7.0,state transitions,6,PASS,One source event generated both price and demand transitions.
+Real Data - Online Retail II,Live real-transaction replay,State divergence,90.0,degrees,6,PASS,Fresh 60-second window.
+Real Data - Online Retail II,+5% control candidate,Control alignment,60.9,degrees,6,PASS,PARTIAL_DIVERGENCE.
+Real Data - Online Retail II,+5% control candidate,Envelope score,0.612,,6,PASS,Produced LIMIT decision.
+Real Data - Online Retail II,+5% control candidate,Authorized movement,50.0,%,6,PASS,LIMIT authority; automatic execution disabled.
+Real Data - Olist,Delivery preparation,Delivered usable orders,96470.0,orders,96470,PASS,Orders with actual and estimated delivery timestamps.
+Real Data - Olist,Delivery preparation,Clean delivery-item observations,110062.0,observations,110062,PASS,After product-item join and broad outlier filtering.
+Real Data - Olist,Temporal 3D vector validation,Temporal vector observations,428.0,weekly observations,428,PASS,"Price, order activity and delivery-delay movement."
+Real Data - Olist,Temporal 3D vector validation,Directional conflict rate,50.0,%,428,PASS,214 of 428 classified CONFLICT or STRONG_CONFLICT.
+Real Data - Olist,Temporal 3D vector validation,Mean vector angle,89.299242,degrees,428,PASS,
+Real Data - Olist,Temporal 3D vector validation,Median vector angle,90.096483,degrees,428,PASS,

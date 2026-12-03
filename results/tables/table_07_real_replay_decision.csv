@@ -1,0 +1,4 @@
+Candidate,Control Angle,Control Class,Envelope Score,Decision,Authority
+-5% price action,119.1°,ORTHOGONAL_CONFLICT,0.483,HOLD,0%
+HOLD,—,NO_CONTROL_DIRECTION,0.348,HOLD,0%
++5% price action,60.9°,PARTIAL_DIVERGENCE,0.612,LIMIT,50%

@@ -1,0 +1,4 @@
+Dataset,Observed Dimensions,Analysis Unit,Usable Evidence,Main Result,Additional Result,Validation Role
+M5 Forecasting,Price + unit sales,Daily directional observations,"18,293 observations",63.51% strong state conflict,Mean angle = 114.47°,Real state-direction validation
+Online Retail II,Price + timestamped sales/returns,Transactional windows,"10,809 windows; 430 mixed streams",80.98% conflict in mixed streams,72.16% in non-mixed streams,Contradictory transaction-stream validation
+Olist,Price + orders + delivery delay,Weekly 3D temporal vectors,428 vectors,50.00% conflict + strong conflict,Mean angle = 89.30°,Real delivery-dimension validation

@@ -1,0 +1,87 @@
+================================================================================
+ACAPA MODULE 15.3
+FINAL PAPER-READY EXPERIMENTAL TABLES
+================================================================================
+
+TABLE 1 — SUPPORTING ML MODEL PERFORMANCE
+--------------------------------------------------------------------------------
+           Model / Task         Metric 1          Metric 2    Metric 3                   Role in ACAPA
+      Demand regression     MAE = 2.3862     RMSE = 2.8737 R² = 0.9708 Supporting future-demand signal
+Stockout classification ROC-AUC = 0.9789   Recall = 0.7241 F1 = 0.3717    Supporting stock-risk signal
+    Delivery regression MAE = 2.1669 min RMSE = 2.5540 min R² = 0.8770 Supporting delivery-risk signal
+
+
+TABLE 2 — SYSTEM AND COMPUTATIONAL PERFORMANCE
+--------------------------------------------------------------------------------
+                       Experiment              Sample Size                    Primary Result                                         Interpretation
+         Paired ML-only inference                   25,000            3.5195 ms mean latency          Baseline for paired ACAPA overhead comparison
+       Paired ML + ACAPA decision                   25,000            3.5735 ms mean latency                         ACAPA added 0.0540 ms or 1.53%
+      Pure dual-angle computation                   25,000 0.015005 ms mean; 0.037303 ms P99      Vector conflict computation itself is lightweight
+       Pure dual-angle throughput                   25,000                65,813 decisions/s      Pure mathematical engine only; excludes ML and DB
+Live PostgreSQL event-to-decision                       50                   118.686 ms mean                Full live transactional processing path
+  Concurrent PostgreSQL benchmark               16 workers          22,187.90 transactions/s           Peak measured concurrent database throughput
+   Persistent asynchronous ledger      Measured load sweep                 2,599.26 writes/s 148.14× improvement over earlier writer implementation
+              Maximum ledger load 700,000 attempted writes            8,885.54 writes/s peak       No missing rows, duplicates or reported failures
+
+
+TABLE 3 — CONTROLLED ABLATION STUDY
+--------------------------------------------------------------------------------
+ Removed Component Decision Outcomes Changed                                     Interpretation
+Conflict component                    66.67%  Largest behavioral change in controlled scenarios
+    Temporal decay                    25.00%            Freshness materially affected decisions
+ Decisiveness term                    16.67%      Contributed to final stability classification
+     Conflict gate                    25.00% Hard conflict gating materially affected authority
+
+
+TABLE 4 — LIVE TRANSACTION PIPELINE
+--------------------------------------------------------------------------------
+                         Metric     Result                   Sample Size                                              Meaning
+     Event-to-notification mean   1.859 ms                            50 Transaction-event timestamp to observed notification
+Notification-to-processing mean 116.808 ms                            50             Processing after PostgreSQL notification
+         Event-to-decision mean 118.686 ms                            50                     Full measured live decision path
+       Event-to-decision median  75.401 ms                            50                      Median live transaction latency
+          Event-to-decision P95 199.803 ms                            50                                      95th percentile
+          Event-to-decision P99 300.535 ms                            50                                      99th percentile
+    Cross-product contamination   0 events 30 notifications / 3 products         Concurrent product streams remained isolated
+
+
+TABLE 5 — EXTERNAL REAL-DATA VALIDATION
+--------------------------------------------------------------------------------
+         Dataset               Observed Dimensions                  Analysis Unit                   Usable Evidence                       Main Result           Additional Result                             Validation Role
+  M5 Forecasting                Price + unit sales Daily directional observations               18,293 observations      63.51% strong state conflict        Mean angle = 114.47°             Real state-direction validation
+Online Retail II Price + timestamped sales/returns          Transactional windows 10,809 windows; 430 mixed streams  80.98% conflict in mixed streams 72.16% in non-mixed streams Contradictory transaction-stream validation
+           Olist   Price + orders + delivery delay     Weekly 3D temporal vectors                       428 vectors 50.00% conflict + strong conflict         Mean angle = 89.30°          Real delivery-dimension validation
+
+
+TABLE 6 — REAL-DATA CONFLICT DISTRIBUTIONS
+--------------------------------------------------------------------------------
+Dataset                    Class  Count  Percentage
+     M5     STABILIZING_MOVEMENT   6645   36.325370
+     M5 PARTIAL_STATE_DIVERGENCE     11    0.060132
+     M5           STATE_CONFLICT     19    0.103865
+     M5    STRONG_STATE_CONFLICT  11618   63.510632
+  Olist                  ALIGNED     64   14.950000
+  Olist        PARTIAL_ALIGNMENT    150   35.050000
+  Olist                 CONFLICT    149   34.810000
+  Olist          STRONG_CONFLICT     65   15.190000
+
+
+TABLE 7 — REAL TRANSACTION REPLAY DECISION
+--------------------------------------------------------------------------------
+       Candidate Control Angle        Control Class Envelope Score Decision Authority
+-5% price action        119.1°  ORTHOGONAL_CONFLICT          0.483     HOLD        0%
+            HOLD             — NO_CONTROL_DIRECTION          0.348     HOLD        0%
++5% price action         60.9°   PARTIAL_DIVERGENCE          0.612    LIMIT       50%
+
+
+TABLE 8 — EVIDENCE AND CLAIM BOUNDARIES
+--------------------------------------------------------------------------------
+                   Evidence                                                                           Supported Statement                                              Not Supported
+  Real-data vector conflict                  ACAPA can represent directional disagreement using real retail observations.              The conflict percentage is an accuracy score.
+     M5 real price response       Observed post-price-change sales movement can be compared with stabilization direction.          Price changes caused the observed sales response.
+Online Retail mixed streams                       Mixed sales/return windows were associated with a higher conflict rate.                 Returns independently caused the conflict.
+     Olist temporal vectors            The delivery-delay dimension can be evaluated using genuine delivery observations. Olist validates the complete four-dimensional ACAPA state.
+                   Ablation                                  Removing individual components changed controlled decisions.                The chosen parameters are globally optimal.
+  Live PostgreSQL benchmark The measured implementation processed event-to-decision operations with the reported latency.     ACAPA universally eliminates deadlocks or stale reads.
+
+

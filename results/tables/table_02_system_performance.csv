@@ -1,0 +1,9 @@
+Experiment,Sample Size,Primary Result,Interpretation
+Paired ML-only inference,"25,000",3.5195 ms mean latency,Baseline for paired ACAPA overhead comparison
+Paired ML + ACAPA decision,"25,000",3.5735 ms mean latency,ACAPA added 0.0540 ms or 1.53%
+Pure dual-angle computation,"25,000",0.015005 ms mean; 0.037303 ms P99,Vector conflict computation itself is lightweight
+Pure dual-angle throughput,"25,000","65,813 decisions/s",Pure mathematical engine only; excludes ML and DB
+Live PostgreSQL event-to-decision,50,118.686 ms mean,Full live transactional processing path
+Concurrent PostgreSQL benchmark,16 workers,"22,187.90 transactions/s",Peak measured concurrent database throughput
+Persistent asynchronous ledger,Measured load sweep,"2,599.26 writes/s",148.14× improvement over earlier writer implementation
+Maximum ledger load,"700,000 attempted writes","8,885.54 writes/s peak","No missing rows, duplicates or reported failures"

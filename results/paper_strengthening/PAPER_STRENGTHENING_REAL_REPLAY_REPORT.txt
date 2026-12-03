@@ -1,0 +1,93 @@
+================================================================================
+ACAPA PAPER STRENGTHENING EXPERIMENT C
+EXPANDED REAL ONLINE RETAIL II LIVE TRANSACTION REPLAY
+================================================================================
+
+Source file: results/online_retail_ii_acapa_transactions.csv
+Raw source rows: 1,061,164
+Clean deduplicated rows: 1,027,017
+Selected merchandise streams: 3
+Genuine source events replayed: 600
+Sales: 559
+Returns/cancellations: 41
+Replay event spacing: 0.200 s
+Replay wall-clock start: 2026-10-14 19:49:58.570968
+Replay wall-clock end: 2026-10-14 19:52:00.743986
+Committed change_log transitions during replay: 888
+Usable live ACAPA final decisions parsed: 821
+Transitions reported as unusable gradient: 67
+
+================================================================================
+SOURCE-TO-ACAPA MAPPING
+================================================================================
+
+ACAPA Product ID: 1
+Source StockCode: 22423
+Source description: REGENCY CAKESTAND 3 TIER
+Selected events: 200
+Sales: 180
+Returns/cancellations: 20
+Unique real prices: 5
+Historical window: 2010-12-06 16:57:00 to 2011-01-14 14:33:00
+
+ACAPA Product ID: 2
+Source StockCode: 85123A
+Source description: WHITE HANGING HEART T-LIGHT HOLDER
+Selected events: 200
+Sales: 189
+Returns/cancellations: 11
+Unique real prices: 4
+Historical window: 2010-02-21 15:46:00 to 2010-03-16 16:59:00
+
+ACAPA Product ID: 3
+Source StockCode: 85099B
+Source description: JUMBO BAG RED RETROSPOT
+Selected events: 200
+Sales: 190
+Returns/cancellations: 10
+Unique real prices: 7
+Historical window: 2011-09-28 13:32:00 to 2011-10-26 12:06:00
+
+================================================================================
+LIVE DECISION DISTRIBUTION
+================================================================================
+
+HOLD: 286 (34.84%)
+LIMIT: 535 (65.16%)
+ALLOW: 0 (0.00%)
+
+LIVE ENGINE WORK TIME
+Mean: 128.960 ms
+Median: 96.052 ms
+P95: 214.814 ms
+P99: 309.505 ms
+
+================================================================================
+ORIGINAL ACAPA STATES
+================================================================================
+
+Product 1 (Smartphone): price=25000.00, demand=92.0000, inventory=38, delay=42.00
+Product 2 (Laptop): price=65000.00, demand=30.0000, inventory=50, delay=15.00
+Product 3 (Headphones): price=5000.00, demand=20.0000, inventory=200, delay=10.00
+
+================================================================================
+CLAIM-SAFE INTERPRETATION
+================================================================================
+
+1. This experiment extends the original six-source-event demonstration to hundreds of genuine historical retail events.
+
+2. The replay uses genuine historical transaction order, quantities, prices, sales and return/cancellation labels.
+
+3. Historical transaction timing is compressed and therefore does not reproduce the original retail wall-clock timing.
+
+4. Historical quantity is deterministically projected to a bounded ACAPA demand-score movement; it is not asserted to be a directly observed demand-score variable.
+
+5. Inventory and delivery-delay values remain the ACAPA prototype state because Online Retail II does not provide equivalent synchronized variables for this live replay.
+
+6. Decision distributions demonstrate live conflict-aware system behavior and do not prove revenue or profit improvement.
+
+7. The experiment does not establish causal price elasticity or universal real-world business optimality.
+
+8. Administrative/service transaction streams such as Manual, DOTCOM Postage, carriage and bank charges were excluded from product selection.
+
+9. The database state is restored only after stopping the live ACAPA engine. Restoration transitions are therefore excluded from replay decision measurements.

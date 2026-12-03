@@ -1,0 +1,8 @@
+Metric,Result,Sample Size,Meaning
+Event-to-notification mean,1.859 ms,50,Transaction-event timestamp to observed notification
+Notification-to-processing mean,116.808 ms,50,Processing after PostgreSQL notification
+Event-to-decision mean,118.686 ms,50,Full measured live decision path
+Event-to-decision median,75.401 ms,50,Median live transaction latency
+Event-to-decision P95,199.803 ms,50,95th percentile
+Event-to-decision P99,300.535 ms,50,99th percentile
+Cross-product contamination,0 events,30 notifications / 3 products,Concurrent product streams remained isolated

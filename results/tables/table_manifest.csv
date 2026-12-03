@@ -1,0 +1,9 @@
+table,file,purpose
+Table 1,table_01_ml_model_performance.csv,Supporting prediction-model performance
+Table 2,table_02_system_performance.csv,Computational and database performance
+Table 3,table_03_ablation_results.csv,Component contribution analysis
+Table 4,table_04_live_transaction_pipeline.csv,Live transactional latency and stream isolation
+Table 5,table_05_real_data_validation.csv,Cross-dataset external validation summary
+Table 6,table_06_real_data_distributions.csv,Detailed M5 and Olist class distributions
+Table 7,table_07_real_replay_decision.csv,Bounded control authority in real replay
+Table 8,table_08_claim_boundaries.csv,Evidence-supported claim boundaries

@@ -1,0 +1,311 @@
+================================================================================
+ACAPA PAPER STRENGTHENING EXPERIMENT A
+BASELINE + DECISION QUALITY EVALUATION
+================================================================================
+
+Total scenarios: 100,000
+Independent seeds: 5
+Scenarios per seed: 20,000
+
+Controllers:
+ - ACAPA
+ - THRESHOLD_RULE
+ - DIRECTION_ONLY_GATE
+ - UNRESTRICTED_FULL
+
+Decision-quality objective:
+
+J(alpha) = future normalized constraint violation + control_cost × alpha
+
+where alpha belongs to {0, 0.5, 1}.
+
+The simulation oracle selects the authority producing the lowest objective under hidden scenario dynamics.
+
+The hidden simulator varies movement persistence and control-response coefficients and therefore does not simply reproduce ACAPA's fixed response assumptions.
+
+IMPORTANT:
+
+This benchmark evaluates controlled operational stabilization quality.
+It does NOT demonstrate revenue improvement, profit improvement, causal price elasticity, or real-world business optimality.
+
+================================================================================
+AGGREGATE RESULTS
+================================================================================
+
+
+CONTROL COST = 0.00
+------------------------------------------------------------
+THRESHOLD_RULE
+  Mean regret: 0.00020492
+  Oracle authority match: 95.05%
+  Over-control: 3.15%
+  Under-control: 1.80%
+  Non-worsening: 100.00%
+  Mean authority: 0.3994
+
+DIRECTION_ONLY_GATE
+  Mean regret: 0.00392277
+  Oracle authority match: 82.19%
+  Over-control: 0.04%
+  Under-control: 17.77%
+  Non-worsening: 100.00%
+  Mean authority: 0.2192
+
+ACAPA
+  Mean regret: 0.00643641
+  Oracle authority match: 60.36%
+  Over-control: 0.02%
+  Under-control: 39.62%
+  Non-worsening: 100.00%
+  Mean authority: 0.1146
+
+UNRESTRICTED_FULL
+  Mean regret: 0.01134473
+  Oracle authority match: 37.85%
+  Over-control: 62.15%
+  Under-control: 0.00%
+  Non-worsening: 56.90%
+  Mean authority: 1.0000
+
+
+CONTROL COST = 0.01
+------------------------------------------------------------
+THRESHOLD_RULE
+  Mean regret: 0.00039294
+  Oracle authority match: 93.51%
+  Over-control: 5.24%
+  Under-control: 1.24%
+  Non-worsening: 100.00%
+  Mean authority: 0.3994
+
+DIRECTION_ONLY_GATE
+  Mean regret: 0.00230869
+  Oracle authority match: 82.92%
+  Over-control: 0.92%
+  Under-control: 16.17%
+  Non-worsening: 100.00%
+  Mean authority: 0.2192
+
+ACAPA
+  Mean regret: 0.00377639
+  Oracle authority match: 62.30%
+  Over-control: 0.55%
+  Under-control: 37.15%
+  Non-worsening: 100.00%
+  Mean authority: 0.1146
+
+UNRESTRICTED_FULL
+  Mean regret: 0.01753855
+  Oracle authority match: 35.33%
+  Over-control: 64.67%
+  Under-control: 0.00%
+  Non-worsening: 56.90%
+  Mean authority: 1.0000
+
+
+CONTROL COST = 0.02
+------------------------------------------------------------
+THRESHOLD_RULE
+  Mean regret: 0.00119149
+  Oracle authority match: 85.16%
+  Over-control: 14.34%
+  Under-control: 0.51%
+  Non-worsening: 100.00%
+  Mean authority: 0.3994
+
+DIRECTION_ONLY_GATE
+  Mean regret: 0.00130514
+  Oracle authority match: 81.89%
+  Over-control: 6.04%
+  Under-control: 12.07%
+  Non-worsening: 100.00%
+  Mean authority: 0.2192
+
+ACAPA
+  Mean regret: 0.00172688
+  Oracle authority match: 67.85%
+  Over-control: 4.30%
+  Under-control: 27.85%
+  Non-worsening: 100.00%
+  Mean authority: 0.1146
+
+UNRESTRICTED_FULL
+  Mean regret: 0.02434290
+  Oracle authority match: 25.80%
+  Over-control: 74.20%
+  Under-control: 0.00%
+  Non-worsening: 56.90%
+  Mean authority: 1.0000
+
+
+CONTROL COST = 0.03
+------------------------------------------------------------
+ACAPA
+  Mean regret: 0.00085566
+  Oracle authority match: 74.31%
+  Over-control: 14.11%
+  Under-control: 11.58%
+  Non-worsening: 100.00%
+  Mean authority: 0.1146
+
+DIRECTION_ONLY_GATE
+  Mean regret: 0.00147987
+  Oracle authority match: 79.65%
+  Over-control: 15.23%
+  Under-control: 5.13%
+  Non-worsening: 100.00%
+  Mean authority: 0.2192
+
+THRESHOLD_RULE
+  Mean regret: 0.00316832
+  Oracle authority match: 70.25%
+  Over-control: 29.63%
+  Under-control: 0.13%
+  Non-worsening: 100.00%
+  Mean authority: 0.3994
+
+UNRESTRICTED_FULL
+  Mean regret: 0.03232553
+  Oracle authority match: 10.36%
+  Over-control: 89.64%
+  Under-control: 0.00%
+  Non-worsening: 56.90%
+  Mean authority: 1.0000
+
+
+CONTROL COST = 0.04
+------------------------------------------------------------
+ACAPA
+  Mean regret: 0.00150367
+  Oracle authority match: 76.93%
+  Over-control: 22.18%
+  Under-control: 0.89%
+  Non-worsening: 100.00%
+  Mean authority: 0.1146
+
+DIRECTION_ONLY_GATE
+  Mean regret: 0.00317382
+  Oracle authority match: 78.22%
+  Over-control: 21.39%
+  Under-control: 0.39%
+  Non-worsening: 100.00%
+  Mean authority: 0.2192
+
+THRESHOLD_RULE
+  Mean regret: 0.00666437
+  Oracle authority match: 60.81%
+  Over-control: 39.18%
+  Under-control: 0.01%
+  Non-worsening: 100.00%
+  Mean authority: 0.3994
+
+UNRESTRICTED_FULL
+  Mean regret: 0.04182738
+  Oracle authority match: 0.77%
+  Over-control: 99.23%
+  Under-control: 0.00%
+  Non-worsening: 56.90%
+  Mean authority: 1.0000
+
+
+================================================================================
+PAIRED ACAPA COMPARISONS
+================================================================================
+
+Metric:
+baseline regret - ACAPA regret
+
+Positive value means ACAPA has lower regret.
+Negative value means the baseline has lower regret.
+
+Control cost 0.00 | THRESHOLD_RULE
+  Mean difference: -0.00623149
+  95% CI: [-0.00628949, -0.00617350]
+  Interpretation: BASELINE_LOWER_REGRET
+
+Control cost 0.00 | DIRECTION_ONLY_GATE
+  Mean difference: -0.00251365
+  95% CI: [-0.00256247, -0.00246482]
+  Interpretation: BASELINE_LOWER_REGRET
+
+Control cost 0.00 | UNRESTRICTED_FULL
+  Mean difference: 0.00490832
+  95% CI: [0.00477841, 0.00503823]
+  Interpretation: ACAPA_LOWER_REGRET
+
+Control cost 0.01 | THRESHOLD_RULE
+  Mean difference: -0.00338344
+  95% CI: [-0.00342394, -0.00334294]
+  Interpretation: BASELINE_LOWER_REGRET
+
+Control cost 0.01 | DIRECTION_ONLY_GATE
+  Mean difference: -0.00146770
+  95% CI: [-0.00149998, -0.00143542]
+  Interpretation: BASELINE_LOWER_REGRET
+
+Control cost 0.01 | UNRESTRICTED_FULL
+  Mean difference: 0.01376217
+  95% CI: [0.01362572, 0.01389862]
+  Interpretation: ACAPA_LOWER_REGRET
+
+Control cost 0.02 | THRESHOLD_RULE
+  Mean difference: -0.00053539
+  95% CI: [-0.00056767, -0.00050312]
+  Interpretation: BASELINE_LOWER_REGRET
+
+Control cost 0.02 | DIRECTION_ONLY_GATE
+  Mean difference: -0.00042175
+  95% CI: [-0.00044074, -0.00040275]
+  Interpretation: BASELINE_LOWER_REGRET
+
+Control cost 0.02 | UNRESTRICTED_FULL
+  Mean difference: 0.02261602
+  95% CI: [0.02247215, 0.02275989]
+  Interpretation: ACAPA_LOWER_REGRET
+
+Control cost 0.03 | THRESHOLD_RULE
+  Mean difference: 0.00231266
+  95% CI: [0.00227306, 0.00235226]
+  Interpretation: ACAPA_LOWER_REGRET
+
+Control cost 0.03 | DIRECTION_ONLY_GATE
+  Mean difference: 0.00062420
+  95% CI: [0.00060575, 0.00064266]
+  Interpretation: ACAPA_LOWER_REGRET
+
+Control cost 0.03 | UNRESTRICTED_FULL
+  Mean difference: 0.03146987
+  95% CI: [0.03131782, 0.03162191]
+  Interpretation: ACAPA_LOWER_REGRET
+
+Control cost 0.04 | THRESHOLD_RULE
+  Mean difference: 0.00516071
+  95% CI: [0.00510397, 0.00521744]
+  Interpretation: ACAPA_LOWER_REGRET
+
+Control cost 0.04 | DIRECTION_ONLY_GATE
+  Mean difference: 0.00167015
+  95% CI: [0.00163883, 0.00170148]
+  Interpretation: ACAPA_LOWER_REGRET
+
+Control cost 0.04 | UNRESTRICTED_FULL
+  Mean difference: 0.04032372
+  95% CI: [0.04016286, 0.04048458]
+  Interpretation: ACAPA_LOWER_REGRET
+
+
+================================================================================
+CLAIM-SAFE INTERPRETATION
+================================================================================
+
+1. Results must be reported across all tested control-cost conditions rather than selecting only a favorable setting.
+
+2. Lower oracle regret supports improved controlled stabilization decision quality under the defined simulation workload only.
+
+3. The experiment does not establish improved revenue, profit, customer behavior, or causal commercial outcomes.
+
+4. A simple threshold controller may outperform ACAPA in conditions where intervention is effectively cost-free. Such results should be reported rather than hidden.
+
+5. ACAPA is expected to be most relevant when excessive or unnecessary control authority carries operational risk or cost, because ACAPA is intentionally conservative and supports partial authority.
+
+6. This experiment complements, rather than replaces, the real-data validation using M5, Online Retail II and Olist.

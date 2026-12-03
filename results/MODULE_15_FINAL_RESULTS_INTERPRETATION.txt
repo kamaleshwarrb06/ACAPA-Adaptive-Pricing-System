@@ -1,0 +1,876 @@
+
+================================================================================
+ACAPA MODULE 15.4
+FINAL RESULTS INTERPRETATION, CAPTIONS AND EVIDENCE CONCLUSIONS
+================================================================================
+
+
+1. PURPOSE
+================================================================================
+
+Module 15 consolidates the experimental evidence collected throughout the
+ACAPA project.
+
+No new algorithmic components, parameters, thresholds, datasets or decision
+rules are introduced in this module.
+
+The purpose of this stage is to convert previously measured results into a
+clear evidence package suitable for:
+
+- final project documentation,
+- research-paper preparation,
+- patent-oriented technical documentation,
+- presentation material,
+- and future reproducibility work.
+
+
+================================================================================
+2. CENTRAL EXPERIMENTAL INTERPRETATION
+================================================================================
+
+The principal experimental contribution of ACAPA is not the predictive
+accuracy of the supporting machine-learning models.
+
+The central contribution is the use of directional vectors and angular
+conflict analysis to compare:
+
+1. observed/current system movement,
+2. desired stabilization direction,
+3. candidate control direction,
+4. temporal freshness,
+5. and stability-related constraints.
+
+This produces bounded operational decisions such as:
+
+ALLOW
+LIMIT
+HOLD
+
+rather than simply producing a prediction.
+
+The experiments therefore evaluate both:
+
+A. whether directional conflict can be represented and measured,
+
+and
+
+B. whether that conflict information can be converted into bounded
+operational authority.
+
+
+================================================================================
+3. SUPPORTING MACHINE-LEARNING RESULTS
+================================================================================
+
+The supporting prediction models produced the following measured results:
+
+Demand regression:
+MAE  = 2.3862
+RMSE = 2.8737
+R²   = 0.9708
+
+Stockout classification:
+ROC-AUC = 0.9789
+Recall  = 0.7241
+F1      = 0.3717
+
+Delivery regression:
+MAE  = 2.1669 minutes
+RMSE = 2.5540 minutes
+R²   = 0.8770
+
+
+INTERPRETATION
+--------------
+
+These results demonstrate that the supporting models can generate usable
+future-state signals for the ACAPA decision layer under the synthetic
+historical simulation used for training and testing.
+
+However, these models are not presented as the central novelty of ACAPA.
+
+The main novelty remains the conflict-aware vector decision mechanism that
+operates on system-state, transactional and control-direction information.
+
+
+================================================================================
+4. COMPUTATIONAL OVERHEAD
+================================================================================
+
+Paired benchmark:
+
+ML-only inference:
+3.5195 ms mean latency
+
+ML + ACAPA:
+3.5735 ms mean latency
+
+Additional ACAPA computation:
+0.0540 ms
+
+Relative overhead:
+1.53%
+
+
+INTERPRETATION
+--------------
+
+The paired benchmark indicates that the ACAPA decision layer added only a
+small amount of additional computation relative to the supporting inference
+pipeline.
+
+This result supports the statement that the vector-conflict decision logic is
+computationally lightweight in the measured implementation.
+
+It does NOT establish universal latency behavior on other hardware,
+databases, operating systems or workloads.
+
+
+================================================================================
+5. PURE DUAL-ANGLE VECTOR ENGINE
+================================================================================
+
+Sample size:
+25,000 evaluations
+
+Mean computation latency:
+0.015005 ms
+
+P95:
+0.024 ms
+
+P99:
+0.037303 ms
+
+Measured throughput:
+approximately 65,813 evaluations per second
+
+
+INTERPRETATION
+--------------
+
+The pure vector engine required only a small fraction of a millisecond per
+evaluation.
+
+This benchmark measures the mathematical dual-angle computation only.
+
+It excludes:
+
+- ML inference,
+- PostgreSQL access,
+- network communication,
+- transaction notification latency,
+- frontend communication,
+- and external system delays.
+
+Therefore the throughput figure must not be interpreted as full ACAPA
+end-to-end system throughput.
+
+
+================================================================================
+6. LIVE POSTGRESQL TRANSACTION PIPELINE
+================================================================================
+
+Live benchmark sample size:
+50 transactions
+
+Mean event-to-notification latency:
+1.859 ms
+
+Mean notification-to-processing latency:
+116.808 ms
+
+Mean event-to-decision latency:
+118.686 ms
+
+Median event-to-decision latency:
+75.401 ms
+
+P95:
+199.803 ms
+
+P99:
+300.535 ms
+
+
+INTERPRETATION
+--------------
+
+The live benchmark demonstrates that committed transactional changes can be
+observed, transformed into transaction vectors and processed into ACAPA
+decisions through the implemented PostgreSQL notification pipeline.
+
+The measured event timestamp is a transaction-event timestamp.
+
+It must not be described as exact physical PostgreSQL commit latency.
+
+
+================================================================================
+7. TRANSACTION STREAM ISOLATION
+================================================================================
+
+Products tested:
+3
+
+Total notifications:
+30
+
+Duplicate events:
+0
+
+Invalid events:
+0
+
+Cross-product contamination:
+0
+
+Measured update throughput:
+227.22 updates per second
+
+
+INTERPRETATION
+--------------
+
+The experiment demonstrates that the implemented rolling transaction streams
+maintained product-level isolation under the tested concurrent workload.
+
+This supports the integrity of the transaction-vector pipeline under the
+reported test conditions.
+
+
+================================================================================
+8. DATABASE PERFORMANCE
+================================================================================
+
+Peak concurrent PostgreSQL throughput:
+22,187.90 transactions per second
+
+Peak persistent asynchronous ledger throughput:
+2,599.26 writes per second
+
+Maximum-load peak:
+8,885.54 writes per second
+
+Maximum attempted writes:
+700,000
+
+Reported missing rows:
+0
+
+Reported duplicate rows:
+0
+
+Reported failures:
+0
+
+
+INTERPRETATION
+--------------
+
+These results demonstrate that the database and asynchronous ledger
+components can sustain substantial tested workloads.
+
+The measurements are implementation-specific benchmarks.
+
+They do not establish universal durability, replication or crash-recovery
+properties.
+
+Strong durability claims should not be made without separately validating
+PostgreSQL durability configuration such as fsync and synchronous_commit.
+
+
+================================================================================
+9. TRANSACTIONAL CONSISTENCY
+================================================================================
+
+Atomic multi-table update:
+0% mixed reads
+
+Deliberately non-atomic comparison:
+60% mixed reads
+
+
+INTERPRETATION
+--------------
+
+The experiment demonstrates the value of preserving atomic transactional
+state transitions when ACAPA consumes operational state.
+
+The non-atomic condition was intentionally constructed as a comparison and
+should not be interpreted as normal PostgreSQL behavior.
+
+
+================================================================================
+10. ABLATION STUDY
+================================================================================
+
+Controlled scenarios:
+12
+
+Removing conflict component:
+66.67% of decision outcomes changed
+
+Removing temporal decay:
+25.00% changed
+
+Removing decisiveness:
+16.67% changed
+
+Removing conflict gate:
+25.00% changed
+
+
+INTERPRETATION
+--------------
+
+The conflict component produced the largest behavioral change in the
+controlled ablation experiment.
+
+This supports the importance of directional conflict in ACAPA's decision
+process.
+
+The ablation study demonstrates component contribution.
+
+It does NOT prove that the selected weights, thresholds or parameters are
+globally optimal.
+
+
+================================================================================
+11. TEMPORAL FRESHNESS
+================================================================================
+
+Prediction freshness:
+
+F = exp(-0.02 t)
+
+where t is measured in minutes.
+
+Prediction freshness half-life:
+approximately 34.7 minutes.
+
+
+Transactional freshness:
+
+Fc = exp(-0.02 L)
+
+where L is measured in seconds.
+
+Transactional freshness half-life:
+approximately 34.7 seconds.
+
+
+INTERPRETATION
+--------------
+
+The two freshness mechanisms operate at intentionally different timescales.
+
+Prediction freshness controls the authority assigned to aged predictive
+information.
+
+Transactional freshness controls the authority assigned to recent committed
+transactional movement.
+
+The two decay constants must not be described as operating on the same time
+unit.
+
+
+================================================================================
+12. M5 REAL-DATA VALIDATION
+================================================================================
+
+Usable real observations:
+18,293
+
+State-direction classification:
+
+STABILIZING_MOVEMENT:
+6,645
+36.325370%
+
+PARTIAL_STATE_DIVERGENCE:
+11
+0.060132%
+
+STATE_CONFLICT:
+19
+0.103865%
+
+STRONG_STATE_CONFLICT:
+11,618
+63.510632%
+
+Mean angle:
+114.4706 degrees
+
+Median angle:
+180 degrees
+
+
+REAL PRICE-RESPONSE ANALYSIS
+
+Meaningful price-response observations:
+39
+
+Aligned:
+30
+76.923077%
+
+Opposing:
+8
+20.512821%
+
+Neutral:
+1
+2.564103%
+
+
+INTERPRETATION
+--------------
+
+The M5 experiment demonstrates that real price and observed sales movement
+can be expressed as directional vectors and compared against a defined
+stabilization direction.
+
+The highly polarized state-angle distribution is partly explained by the
+structure of M5, where selling prices often remain unchanged across adjacent
+days.
+
+The price-response experiment is observational.
+
+It does not establish that the observed price change caused the subsequent
+sales response.
+
+
+================================================================================
+13. ONLINE RETAIL II VALIDATION
+================================================================================
+
+Corrected clean transaction rows:
+1,038,499
+
+Usable transaction windows:
+10,809
+
+Mixed sale + return/cancellation windows:
+430
+
+
+Conflict rate:
+
+Non-mixed streams:
+72.160785%
+
+Mixed streams:
+80.975610%
+
+Difference:
+approximately 8.81 percentage points
+
+
+INTERPRETATION
+--------------
+
+Real transaction windows containing both positive sales movement and
+negative return/cancellation movement exhibited a higher directional
+conflict rate than non-mixed windows.
+
+This supports the use of ACAPA's vector-angle framework for representing
+contradictory transactional activity.
+
+The result demonstrates association, not causation.
+
+
+================================================================================
+14. REAL TRANSACTION REPLAY
+================================================================================
+
+Historical source events:
+6
+
+Sales:
+4
+
+Returns/cancellations:
+2
+
+Committed ACAPA state transitions:
+7
+
+
+Fresh-window state divergence:
+90.0 degrees
+
+State classification:
+STATE_CONFLICT
+
+
+Candidate evaluation:
+
+-5% candidate:
+Control angle = 119.1 degrees
+Envelope score = 0.483
+Decision = HOLD
+Authority = 0%
+
+HOLD candidate:
+No control direction
+Envelope score = 0.348
+Decision = HOLD
+Authority = 0%
+
++5% candidate:
+Control angle = 60.9 degrees
+Envelope score = 0.612
+Decision = LIMIT
+Authority = 50%
+
+
+Current replay price:
+INR 21,470.59
+
+Full +5% candidate:
+approximately INR 22,544.12
+
+Permitted bounded price:
+approximately INR 22,007.36
+
+
+INTERPRETATION
+--------------
+
+This experiment provides one of the clearest demonstrations of ACAPA's
+central decision concept.
+
+The system did not simply select a predicted price.
+
+Instead, it evaluated alternative control directions against observed state
+movement, stabilization direction, conflict angles and freshness.
+
+The +5% candidate was neither fully accepted nor fully rejected.
+
+It received LIMIT authority of 50%.
+
+This demonstrates bounded operational authority.
+
+Automatic database price execution remained disabled.
+
+
+================================================================================
+15. OLIST REAL DELIVERY-DIMENSION VALIDATION
+================================================================================
+
+Delivered usable orders:
+96,470
+
+Clean delivery-item observations:
+110,062
+
+Selected subset:
+44,594 observations
+
+Temporal 3D vector observations:
+428
+
+
+Vector dimensions:
+
+[Price Movement,
+ Order-Activity Movement,
+ Delivery-Delay Movement]
+
+
+Desired stabilization direction:
+
+[0, 0, -1]
+
+
+Distribution:
+
+ALIGNED:
+64
+14.95%
+
+PARTIAL_ALIGNMENT:
+150
+35.05%
+
+CONFLICT:
+149
+34.81%
+
+STRONG_CONFLICT:
+65
+15.19%
+
+
+Conflict + Strong Conflict:
+214 / 428
+
+Directional conflict rate:
+50.00%
+
+Mean vector angle:
+89.2992 degrees
+
+Median vector angle:
+90.0965 degrees
+
+
+INTERPRETATION
+--------------
+
+The Olist experiment extends external validation to genuine delivery
+performance observations.
+
+It demonstrates a three-dimensional real-data projection involving:
+
+price movement,
+order activity,
+and delivery-delay movement.
+
+The experiment does not validate inventory because inventory information is
+not available in the Olist dataset.
+
+
+================================================================================
+16. CROSS-DATASET INTERPRETATION
+================================================================================
+
+The three real-world datasets validate different portions of ACAPA:
+
+M5:
+real price + sales directional behavior
+
+Online Retail II:
+real timestamped contradictory transactional streams
+
+Olist:
+real price + order activity + delivery-delay movement
+
+
+No single public dataset contained all required ACAPA dimensions.
+
+Therefore the datasets are complementary.
+
+The following values must NOT be treated as directly comparable accuracy
+scores:
+
+M5:
+63.51% strong-state conflict
+
+Online Retail II:
+80.98% conflict in mixed streams
+
+Olist:
+50.00% conflict + strong conflict
+
+
+They use:
+
+different datasets,
+different observation units,
+different vector projections,
+and different experimental questions.
+
+
+================================================================================
+17. FINAL FIGURE CAPTIONS
+================================================================================
+
+FIGURE 1
+Paired inference latency for the supporting ML-only pipeline and the same
+pipeline with ACAPA decision processing. ACAPA increased mean latency from
+3.5195 ms to 3.5735 ms, corresponding to an additional 0.0540 ms or 1.53%.
+
+FIGURE 2
+Measured live PostgreSQL event-to-decision latency. The benchmark produced a
+mean latency of 118.686 ms, median of 75.401 ms, P95 of 199.803 ms and P99 of
+300.535 ms across 50 live transaction evaluations.
+
+FIGURE 3
+Controlled ablation study showing the percentage of decision outcomes that
+changed when individual ACAPA components were removed. Removing the conflict
+component produced the largest behavioral change at 66.67%.
+
+FIGURE 4
+Exponential freshness decay applied to predictive information using
+F = exp(-0.02t), with time measured in minutes. The corresponding half-life
+is approximately 34.7 minutes.
+
+FIGURE 5
+Exponential freshness decay applied to committed transactional movement using
+Fc = exp(-0.02L), with event age measured in seconds. The corresponding
+half-life is approximately 34.7 seconds.
+
+FIGURE 6
+Directional conflict rate for non-mixed and mixed transaction streams in
+Online Retail II. Mixed sale and return/cancellation windows exhibited an
+80.98% conflict rate compared with 72.16% for non-mixed windows.
+
+FIGURE 7
+M5 real-data state-direction classification. Strong state conflict accounted
+for 63.51% of usable observations, while stabilizing movement accounted for
+36.33%. The distribution is influenced by the relatively infrequent price
+changes in the dataset.
+
+FIGURE 8
+Olist three-dimensional temporal-vector classification across real price,
+order-activity and delivery-delay movement. Of 428 usable weekly vectors,
+214 were classified as CONFLICT or STRONG_CONFLICT, corresponding to a
+50.00% directional conflict rate.
+
+FIGURE 9
+Bounded ACAPA authority during replay of six real Online Retail II historical
+events. The -5% and HOLD candidates received HOLD decisions, while the +5%
+candidate received LIMIT with 50% authority.
+
+FIGURE 10
+Computation latency of the pure ACAPA dual-angle vector engine across 25,000
+evaluations. Mean latency was 0.015005 ms, with P95 of 0.024 ms and P99 of
+0.037303 ms.
+
+FIGURE 11
+Overview of dataset-specific directional conflict evidence across M5,
+Online Retail II and Olist. Percentages correspond to different experimental
+definitions and are not common accuracy measures.
+
+
+================================================================================
+18. FINAL TABLE CAPTIONS
+================================================================================
+
+TABLE 1
+Performance of the supporting demand, stockout and delivery prediction models
+used to provide future-state signals to ACAPA.
+
+TABLE 2
+Measured computational, database and live-system performance across paired
+inference, vector processing, PostgreSQL throughput and asynchronous ledger
+experiments.
+
+TABLE 3
+Controlled ablation results showing how frequently ACAPA decision outcomes
+changed after removal of individual decision components.
+
+TABLE 4
+Measured latency and stream-isolation properties of the live PostgreSQL
+transaction-to-decision pipeline.
+
+TABLE 5
+Summary of external validation performed using M5, Online Retail II and
+Olist. Each dataset validates only the dimensions directly supported by its
+observed variables.
+
+TABLE 6
+Detailed real-data directional classifications for the M5 and Olist external
+validation experiments.
+
+TABLE 7
+Candidate control evaluation during real Online Retail II transaction replay,
+showing HOLD and LIMIT outcomes and bounded control authority.
+
+TABLE 8
+Evidence-to-claim boundaries used to distinguish experimentally supported
+statements from claims not established by the current evaluation.
+
+
+================================================================================
+19. CLAIM-SAFE FINAL CONCLUSIONS
+================================================================================
+
+The experiments support the following conclusions:
+
+1. ACAPA can represent operational movement using normalized directional
+   vectors.
+
+2. Angular comparison can quantify disagreement between observed movement,
+   desired stabilization direction and candidate control direction.
+
+3. Transaction freshness and prediction freshness can reduce the authority
+   assigned to aged information.
+
+4. The implemented conflict component materially affects ACAPA decisions in
+   controlled ablation experiments.
+
+5. The pure vector-conflict computation introduces low computational cost in
+   the measured implementation.
+
+6. ACAPA can process committed PostgreSQL state transitions asynchronously
+   without requiring synchronous inference to be placed inside the original
+   transactional write path.
+
+7. Real external retail observations from M5, Online Retail II and Olist can
+   be projected into ACAPA-compatible directional representations without
+   inventing unavailable variables.
+
+8. Contradictory real transaction streams can be detected as higher
+   directional conflict under the tested Online Retail II workload.
+
+9. Real transaction replay demonstrates that ACAPA can convert directional
+   conflict into differentiated HOLD and LIMIT authority.
+
+10. LIMIT provides bounded authority rather than requiring every candidate
+    control action to be fully accepted or rejected.
+
+
+================================================================================
+20. CLAIMS THAT MUST NOT BE MADE
+================================================================================
+
+The current experiments do not prove:
+
+- universal pricing optimality,
+- guaranteed profit improvement,
+- causal price elasticity,
+- universal predictive accuracy,
+- globally optimal ACAPA weights,
+- globally optimal ACAPA thresholds,
+- complete four-dimensional external validation from one real dataset,
+- exact physical database commit latency,
+- elimination of all deadlocks,
+- elimination of all stale reads,
+- universal system scalability,
+- or universal production safety.
+
+
+================================================================================
+21. MODULE 15 FINAL STATUS
+================================================================================
+
+15.1 Master Experimental Evidence:
+COMPLETE
+
+15.2 Final Experimental Figures:
+COMPLETE
+
+15.3 Final Paper-Ready Tables:
+COMPLETE
+
+15.4 Interpretation, Captions and Claim Boundaries:
+COMPLETE
+
+
+TOTAL FINAL FIGURES:
+11
+
+TOTAL FINAL PAPER-READY TABLES:
+8
+
+MASTER EVIDENCE RECORDS:
+58
+
+
+MODULE 15 STATUS:
+
+                               PASSED
+
+
+The ACAPA experimental evaluation package is now frozen.
+
+No further algorithmic modification is required before patent-oriented
+formulation and research-paper preparation.
+
+
+================================================================================
+END OF MODULE 15
+================================================================================

@@ -1,0 +1,4 @@
+Model / Task,Metric 1,Metric 2,Metric 3,Role in ACAPA
+Demand regression,MAE = 2.3862,RMSE = 2.8737,R² = 0.9708,Supporting future-demand signal
+Stockout classification,ROC-AUC = 0.9789,Recall = 0.7241,F1 = 0.3717,Supporting stock-risk signal
+Delivery regression,MAE = 2.1669 min,RMSE = 2.5540 min,R² = 0.8770,Supporting delivery-risk signal

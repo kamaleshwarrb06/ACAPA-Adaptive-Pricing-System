@@ -1,0 +1,4 @@
+dataset,primary_real_dimensions,analysis_unit,usable_observations,primary_result,mean_angle_deg,purpose
+M5 Forecasting,Price + observed unit sales,Daily directional observations,18293,63.51% strong state conflict,114.4706,External state-direction and price-response validation
+Online Retail II,Price + timestamped sales/returns,Transaction windows,10809,80.98% conflict in 430 mixed streams,119.162386,Contradictory transaction-stream validation + live replay
+Olist,Price + orders + delivery delay,Weekly 3D temporal vectors,428,50.00% directional conflict,89.299242,External delivery-dimension validation

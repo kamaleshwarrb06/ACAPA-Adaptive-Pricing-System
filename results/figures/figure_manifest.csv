@@ -1,0 +1,12 @@
+figure,file,description
+Figure 1,figure_01_acapa_overhead.png,Paired ML-only versus ML + ACAPA inference latency
+Figure 2,figure_02_live_transaction_latency.png,Live PostgreSQL event-to-decision latency
+Figure 3,figure_03_ablation_results.png,Controlled ACAPA component ablation
+Figure 4,figure_04_prediction_freshness_decay.png,Prediction freshness decay
+Figure 5,figure_05_transaction_freshness_decay.png,Transaction-event freshness decay
+Figure 6,figure_06_online_retail_stream_conflict.png,Online Retail II mixed versus non-mixed conflict
+Figure 7,figure_07_m5_state_conflict_distribution.png,M5 real state-direction distribution
+Figure 8,figure_08_olist_vector_distribution.png,Olist three-dimensional temporal-vector distribution
+Figure 9,figure_09_real_replay_authority.png,Real transaction replay bounded control authority
+Figure 10,figure_10_dual_angle_latency.png,Pure dual-angle vector computation latency
+Figure 11,figure_11_real_data_evidence_overview.png,Cross-dataset external evidence overview; not accuracy comparison

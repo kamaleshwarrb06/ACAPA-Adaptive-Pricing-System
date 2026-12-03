@@ -1,0 +1,37 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Local outputs and temporary files
+*.log
+*.tmp
+*.bak
+*_backup.py
+*.zip
+.DS_Store
+Thumbs.db
+
+# Local generated model/evaluation outputs
+acapa_xgboost_corrected_outputs/
+results/xgboost_evaluation/

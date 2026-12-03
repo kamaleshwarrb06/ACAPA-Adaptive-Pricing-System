@@ -1,0 +1,238 @@
+================================================================================
+ACAPA PAPER STRENGTHENING EXPERIMENT B
+LARGE DECISION-QUALITY ABLATION
+================================================================================
+
+Total scenarios: 100,000
+Independent seeds: 5
+Variants evaluated: 7
+
+Variants:
+ - FULL_ACAPA
+ - NO_STATE_DIVERGENCE
+ - NO_FRESHNESS
+ - NO_VIOLATION_TERM
+ - NO_CONTROL_ALIGNMENT_SCORE
+ - NO_HARD_CONFLICT_GATE
+ - NO_PARTIAL_AUTHORITY
+
+Score-term ablations renormalize remaining weights.
+This avoids automatically penalizing a variant merely because the sum of active weights became smaller.
+
+================================================================================
+DECISION DISTRIBUTION
+================================================================================
+
+FULL_ACAPA
+  HOLD: 78,052 (78.05%)
+  LIMIT: 21,948 (21.95%)
+  ALLOW: 0 (0.00%)
+
+NO_STATE_DIVERGENCE
+  HOLD: 71,538 (71.54%)
+  LIMIT: 28,462 (28.46%)
+  ALLOW: 0 (0.00%)
+
+NO_FRESHNESS
+  HOLD: 82,780 (82.78%)
+  LIMIT: 17,220 (17.22%)
+  ALLOW: 0 (0.00%)
+
+NO_VIOLATION_TERM
+  HOLD: 66,963 (66.96%)
+  LIMIT: 24,581 (24.58%)
+  ALLOW: 8,456 (8.46%)
+
+NO_CONTROL_ALIGNMENT_SCORE
+  HOLD: 83,623 (83.62%)
+  LIMIT: 16,001 (16.00%)
+  ALLOW: 376 (0.38%)
+
+NO_HARD_CONFLICT_GATE
+  HOLD: 77,351 (77.35%)
+  LIMIT: 22,649 (22.65%)
+  ALLOW: 0 (0.00%)
+
+NO_PARTIAL_AUTHORITY
+  HOLD: 100,000 (100.00%)
+  LIMIT: 0 (0.00%)
+  ALLOW: 0 (0.00%)
+
+
+================================================================================
+BEST VARIANT BY CONTROL COST
+================================================================================
+
+Control cost 0.00: NO_VIOLATION_TERM (mean regret=0.00488617)
+Control cost 0.01: NO_VIOLATION_TERM (mean regret=0.00292842)
+Control cost 0.02: NO_VIOLATION_TERM (mean regret=0.00143482)
+Control cost 0.03: NO_PARTIAL_AUTHORITY (mean regret=0.00054918)
+Control cost 0.04: NO_PARTIAL_AUTHORITY (mean regret=0.00002012)
+
+
+================================================================================
+PAIRED COMPARISON AGAINST FULL ACAPA
+================================================================================
+
+Positive difference means the ablated version has greater regret than FULL_ACAPA.
+
+Cost 0.00 | NO_STATE_DIVERGENCE
+  Ablation - Full regret: -0.00071334
+  95% CI: [-0.00074230, -0.00068438]
+  Interpretation: ABLATION_LOWER_REGRET
+
+Cost 0.00 | NO_FRESHNESS
+  Ablation - Full regret: 0.00054597
+  95% CI: [0.00052067, 0.00057126]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.00 | NO_VIOLATION_TERM
+  Ablation - Full regret: -0.00254835
+  95% CI: [-0.00258265, -0.00251406]
+  Interpretation: ABLATION_LOWER_REGRET
+
+Cost 0.00 | NO_CONTROL_ALIGNMENT_SCORE
+  Ablation - Full regret: 0.00076697
+  95% CI: [0.00074497, 0.00078898]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.00 | NO_HARD_CONFLICT_GATE
+  Ablation - Full regret: 0.00007047
+  95% CI: [0.00006495, 0.00007599]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.00 | NO_PARTIAL_AUTHORITY
+  Ablation - Full regret: 0.00304325
+  95% CI: [0.00300621, 0.00308029]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.01 | NO_STATE_DIVERGENCE
+  Ablation - Full regret: -0.00038764
+  95% CI: [-0.00040695, -0.00036834]
+  Interpretation: ABLATION_LOWER_REGRET
+
+Cost 0.01 | NO_FRESHNESS
+  Ablation - Full regret: 0.00030957
+  95% CI: [0.00029292, 0.00032621]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.01 | NO_VIOLATION_TERM
+  Ablation - Full regret: -0.00157110
+  95% CI: [-0.00159433, -0.00154787]
+  Interpretation: ABLATION_LOWER_REGRET
+
+Cost 0.01 | NO_CONTROL_ALIGNMENT_SCORE
+  Ablation - Full regret: 0.00050722
+  95% CI: [0.00049238, 0.00052207]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.01 | NO_HARD_CONFLICT_GATE
+  Ablation - Full regret: 0.00010552
+  95% CI: [0.00009752, 0.00011353]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.01 | NO_PARTIAL_AUTHORITY
+  Ablation - Full regret: 0.00194585
+  95% CI: [0.00192088, 0.00197083]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.02 | NO_STATE_DIVERGENCE
+  Ablation - Full regret: -0.00006194
+  95% CI: [-0.00007440, -0.00004949]
+  Interpretation: ABLATION_LOWER_REGRET
+
+Cost 0.02 | NO_FRESHNESS
+  Ablation - Full regret: 0.00007317
+  95% CI: [0.00006377, 0.00008256]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.02 | NO_VIOLATION_TERM
+  Ablation - Full regret: -0.00059385
+  95% CI: [-0.00060817, -0.00057954]
+  Interpretation: ABLATION_LOWER_REGRET
+
+Cost 0.02 | NO_CONTROL_ALIGNMENT_SCORE
+  Ablation - Full regret: 0.00024747
+  95% CI: [0.00023927, 0.00025568]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.02 | NO_HARD_CONFLICT_GATE
+  Ablation - Full regret: 0.00014057
+  95% CI: [0.00013004, 0.00015111]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.02 | NO_PARTIAL_AUTHORITY
+  Ablation - Full regret: 0.00084845
+  95% CI: [0.00083414, 0.00086277]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.03 | NO_STATE_DIVERGENCE
+  Ablation - Full regret: 0.00026376
+  95% CI: [0.00025012, 0.00027739]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.03 | NO_FRESHNESS
+  Ablation - Full regret: -0.00016323
+  95% CI: [-0.00017179, -0.00015468]
+  Interpretation: ABLATION_LOWER_REGRET
+
+Cost 0.03 | NO_VIOLATION_TERM
+  Ablation - Full regret: 0.00038340
+  95% CI: [0.00037027, 0.00039653]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.03 | NO_CONTROL_ALIGNMENT_SCORE
+  Ablation - Full regret: -0.00001228
+  95% CI: [-0.00001728, -0.00000727]
+  Interpretation: ABLATION_LOWER_REGRET
+
+Cost 0.03 | NO_HARD_CONFLICT_GATE
+  Ablation - Full regret: 0.00017562
+  95% CI: [0.00016254, 0.00018871]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.03 | NO_PARTIAL_AUTHORITY
+  Ablation - Full regret: -0.00024895
+  95% CI: [-0.00025967, -0.00023822]
+  Interpretation: ABLATION_LOWER_REGRET
+
+Cost 0.04 | NO_STATE_DIVERGENCE
+  Ablation - Full regret: 0.00058946
+  95% CI: [0.00056789, 0.00061102]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.04 | NO_FRESHNESS
+  Ablation - Full regret: -0.00039963
+  95% CI: [-0.00041486, -0.00038441]
+  Interpretation: ABLATION_LOWER_REGRET
+
+Cost 0.04 | NO_VIOLATION_TERM
+  Ablation - Full regret: 0.00136065
+  95% CI: [0.00133962, 0.00138167]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.04 | NO_CONTROL_ALIGNMENT_SCORE
+  Ablation - Full regret: -0.00027203
+  95% CI: [-0.00028169, -0.00026236]
+  Interpretation: ABLATION_LOWER_REGRET
+
+Cost 0.04 | NO_HARD_CONFLICT_GATE
+  Ablation - Full regret: 0.00021067
+  95% CI: [0.00019502, 0.00022633]
+  Interpretation: FULL_ACAPA_LOWER_REGRET
+
+Cost 0.04 | NO_PARTIAL_AUTHORITY
+  Ablation - Full regret: -0.00134635
+  95% CI: [-0.00136517, -0.00132753]
+  Interpretation: ABLATION_LOWER_REGRET
+
+
+================================================================================
+CLAIM-SAFE INTERPRETATION
+================================================================================
+
+This experiment measures whether removing individual ACAPA mechanisms changes simulation-based stabilization decision quality.
+
+It should not be interpreted as evidence of improved profit, revenue, demand elasticity, or universal real-world optimality.
+
+A component may improve performance under some control cost assumptions while reducing it under others. All tested conditions should be reported.

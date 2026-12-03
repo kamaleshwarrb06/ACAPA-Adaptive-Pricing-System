@@ -1,0 +1,7 @@
+Evidence,Supported Statement,Not Supported
+Real-data vector conflict,ACAPA can represent directional disagreement using real retail observations.,The conflict percentage is an accuracy score.
+M5 real price response,Observed post-price-change sales movement can be compared with stabilization direction.,Price changes caused the observed sales response.
+Online Retail mixed streams,Mixed sales/return windows were associated with a higher conflict rate.,Returns independently caused the conflict.
+Olist temporal vectors,The delivery-delay dimension can be evaluated using genuine delivery observations.,Olist validates the complete four-dimensional ACAPA state.
+Ablation,Removing individual components changed controlled decisions.,The chosen parameters are globally optimal.
+Live PostgreSQL benchmark,The measured implementation processed event-to-decision operations with the reported latency.,ACAPA universally eliminates deadlocks or stale reads.

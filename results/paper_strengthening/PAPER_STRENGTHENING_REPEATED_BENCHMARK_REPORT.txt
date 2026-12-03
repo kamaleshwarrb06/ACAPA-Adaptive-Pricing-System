@@ -1,0 +1,38 @@
+==============================================================================
+ACAPA PAPER STRENGTHENING EXPERIMENT D
+REPEATED ML INFERENCE / PREDICTION-CONSISTENCY OVERHEAD BENCHMARK
+==============================================================================
+
+Runs: 10; measured pairs/run: 25,000; total: 250,000
+Warm-up pairs per run: 200
+Comparison: original ML-only path vs original ML+prediction-state/conflict/freshness/stability path.
+Run order: counterbalanced ML-first and ACAPA-first in approximately equal numbers per run.
+Models/state/feature frames: unchanged from Module 13.4B original script.
+Confidence interval: Student's t, computed from run-level mean paired differences.
+
+Mean ML-only latency across runs: 2.949390 ms (between-run SD 0.825159)
+Mean prediction-consistency latency across runs: 3.006859 ms (between-run SD 0.833442)
+Mean paired overhead: +0.057469 ms (between-run SD 0.012896)
+95% t interval for paired mean overhead: [+0.048245, +0.066694] ms
+Mean run-relative overhead: +2.0096% (between-run SD 0.3775%)
+95% t interval for mean run-relative overhead: [+1.7396%, +2.2796%]
+Order effect (ACAPA-first minus ML-first paired differences): +0.000623 ms
+95% t interval for order effect: [-0.010266, +0.011513] ms
+ML failures: 0; ACAPA failures: 0
+
+METHOD LIMITATIONS:
+- Fixed one representative input state; not a general workload or real transaction distribution.
+- These are repeated measurement blocks within ONE Python process, not independent machines.
+- Comparisons are in-process; exclude database, HTTP, asynchronous queues, and network I/O.
+- This is NOT the 14B dual-angle PostgreSQL transactional stabilization implementation.
+- Short per-call latency differences can be affected by thermal/load/order effects; inspect order split.
+- These timing measurements do not imply business or causal outcome improvements.
+- Report all 10 runs and their interval, including any unexpected/negative overhead.
+
+OUTPUT FILES:
+results/paper_strengthening/repeated_overhead_pairs.csv
+results/paper_strengthening/repeated_overhead_per_run.csv
+results/paper_strengthening/repeated_overhead_aggregate.csv
+results/paper_strengthening/repeated_overhead_environment.json
+results/paper_strengthening/figure_D1_latency_by_run.png
+results/paper_strengthening/figure_D2_paired_overhead_by_run.png
